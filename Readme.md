@@ -1,7 +1,7 @@
 
 # 🚀 Job-Space
 
-Job-Space is a **full-stack job portal** built with **React (or Next.js), Node.js, Express.js, and MongoDB**.
+Job-Space is a **faaull-stack job portal** built with **React (or Next.js), Node.js, Express.js, and MongoDB**.
 It allows users to create accounts, post jobs, apply for jobs, and manage applications — a complete job platform solution.
 
 ---
