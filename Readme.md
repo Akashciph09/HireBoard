@@ -17,7 +17,7 @@ It allows users to create accounts, post jobs, apply for jobs, and manage applic
 🛠️ Tech Stack
 Frontend
 
-Languages: TypeScript, JavaScript, HTML, CSS
+Languages:  JavaScript, HTML, CSS
 
 Libraries: ReactJS, Redux, Zod
 
@@ -31,7 +31,7 @@ Framework: Express.js
 
 Database: MongoDB (Mongoose ORM)
 
-Authentication: NextAuth / JWT
+Authentication: JWT
 
 Cloud Storage: Cloudinary
 
@@ -46,15 +46,15 @@ Docker (optional)
 📂 Project Structure
 Job-Space/
 │
-├── BackEnd/ # Backend (Node + Express + MongoDB)
-│ ├── config/ # DB, Cloudinary, Data URI configs
-│ ├── controller/ # All route controllers (Job, User, Application)
-│ ├── middlewares/ # Authentication, Multer (file uploads)
-│ ├── models/ # Mongoose models
-│ ├── routes/ # API routes
-│ └── index.js # Entry point
+├── BackEnd/                  # Backend (Node + Express + MongoDB)
+│   ├── config/               # DB, Cloudinary, Data URI configs
+│   ├── controller/           # All route controllers (Job, User, Application)
+│   ├── middlewares/          # Authentication, Multer (file uploads)
+│   ├── models/               # Mongoose models
+│   ├── routes/               # API routes
+│   └── index.js              # Entry point
 │
-├── FrontEnd/ (or root src/) # Frontend (React/Next.js app)
+├── FrontEnd/ (or root src/)  # Frontend (React/Next.js app)
 │
 ├── package.json
 └── README.md
@@ -90,22 +90,25 @@ Backend:
 cd BackEnd
 npm start
 
+
 Frontend:
 
 cd FrontEnd
 npm run dev
 
+
 Then visit:
 👉 Frontend: http://localhost:3000
 👉 Backend API: http://localhost:5000
 
+
 🧪 API Endpoints
-Method Endpoint Description
-POST /api/user/register Register a new user
-POST /api/user/login Login user
-GET /api/jobs Get all jobs
-POST /api/jobs Create a new job
-POST /api/apply Apply for a job
+Method	Endpoint	Description
+POST	/api/user/register	Register a new user
+POST	/api/user/login	Login user
+GET	/api/jobs	Get all jobs
+POST	/api/jobs	Create a new job
+POST	/api/apply	Apply for a job
 
 (You can document all endpoints here)
 
@@ -130,7 +133,3 @@ Create a feature branch
 Commit your changes
 
 Open a PR
-
-📜 License
-
-This project is licensed under the MIT License – feel free to use and modify it.
