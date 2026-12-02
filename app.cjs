@@ -1,3 +1,5 @@
+const fs = require("node:fs");
+const path = require("node:path");
 const express = require("express");
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
@@ -18,7 +20,12 @@ app.use("/api/v1", async (_, res, next) => {
         }
         await connectDB();
         next();
-    } catch {
+    } catch (error) {
+        console.error("HireBoard database startup failed", {
+            type: error.name,
+            code: error.code,
+            configured: Boolean(process.env.MONGODB_URI && process.env.SECRET_KEY)
+        });
         res.status(503).json({ success: false, message: "Database unavailable" });
     }
 });
@@ -28,5 +35,14 @@ app.use("/api/v1/company", require("./BackEnd/routes/companyRoutes.js"));
 app.use("/api/v1/job", require("./BackEnd/routes/jobRoutes.js"));
 app.use("/api/v1/application", require("./BackEnd/routes/applicationRoutes.js"));
 app.use("/api", (_, res) => res.status(404).json({ success: false, message: "API route not found" }));
+
+if (process.env.VERCEL) {
+    app.get("/", (_, res, next) => {
+        fs.readFile(path.join(__dirname, "public/index.html"), (error, page) => {
+            if (error) return next(error);
+            res.type("html").send(page);
+        });
+    });
+}
 
 module.exports = app;
