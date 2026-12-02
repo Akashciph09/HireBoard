@@ -7,7 +7,8 @@
     "dev": "nodemon BackEnd/index.js",
     "build": "npm run build --prefix FrontEnd",
     "start": "node BackEnd/index.js",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "build:vercel": "npm run build && node -e \"require('node:fs').cpSync('FrontEnd/dist', 'public', { recursive: true })\""
   },
   "keywords": [],
   "author": "",

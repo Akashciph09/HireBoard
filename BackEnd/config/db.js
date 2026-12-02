@@ -1,5 +1,13 @@
 const mongoose = require("mongoose");
 
-module.exports = () => mongoose.connect(process.env.MONGODB_URI, {
-    serverSelectionTimeoutMS: 5000
-});
+let connection;
+
+module.exports = () => {
+    connection ??= mongoose.connect(process.env.MONGODB_URI, {
+        serverSelectionTimeoutMS: 5000
+    }).catch((error) => {
+        connection = undefined;
+        throw error;
+    });
+    return connection;
+};

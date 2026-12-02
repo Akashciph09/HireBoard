@@ -38,3 +38,15 @@ To try it in the UI, sign up as a recruiter, register a company, and post a job.
 ## Deployment
 
 For a same-origin deployment, run the two `npm ci` commands and `npm run build` during the build step, then run `npm start`. Set `NODE_ENV=production` and serve over HTTPS. Express serves the frontend, handles direct links such as `/login`, and exposes the API under `/api/v1`. A separately hosted frontend should proxy `/api` to the backend and rewrite frontend routes to `index.html` so the browser uses one origin for cookie authentication.
+
+### Vercel preview
+
+Use the repository root as the Vercel project root and keep the build settings in
+`vercel.json`. The build publishes the Vite bundle through Vercel's CDN, and the
+Express function serves the same-origin `/api/v1` endpoints.
+
+Set `MONGODB_URI` and a distinct `SECRET_KEY` in the Vercel Preview environment.
+Use an Atlas database reserved for deployed testing, such as `hireboard_preview`.
+The database user needs read/write access, and Atlas must allow the function's
+outbound connections. Add the three Cloudinary values only if testing uploads.
+Use a separate database and credentials for Production.

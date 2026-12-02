@@ -1,2 +1,5 @@
 .env
 node_modules
+# Generated Vercel output and local link
+/public/
+/.vercel/
