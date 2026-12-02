@@ -5,6 +5,10 @@
   "buildCommand": "npm run build:vercel",
   "rewrites": [
     {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
       "source": "/(signup|login|jobs|browse|profile)",
       "destination": "/index.html"
     },
