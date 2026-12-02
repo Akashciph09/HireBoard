@@ -1,155 +1,40 @@
+# HireBoard
 
-# 🚀 Job-Space
+HireBoard is a job board built with React, Vite, Redux, Express, and MongoDB through Mongoose. Applicants can search jobs, apply, and track their application status. Recruiters can register companies, post jobs, review applicants, and update application status.
 
-Job-Space is a **full-stack job portal** built with **React (or Next.js), Node.js, Express.js, and MongoDB**.
-It allows users to create accounts, post jobs, apply for jobs, and manage applications — a complete job platform solution.
+## Local setup
 
----
+From the repository root, with Node.js 20.19+ (22+ recommended) and npm installed:
 
-## 📌 Features
-
-✅ **User Authentication & Authorization** (with JWT / NextAuth)  
-✅ **Role-based Access** (Admin / Recruiter / Applicant)  
-✅ **Job Posting & Management** (CRUD operations)  
-✅ **Application Tracking System**  
-✅ **Cloud Storage** (for resumes & profile pictures via Cloudinary)  
-✅ **Responsive UI** (TailwindCSS + Bootstrap)  
-✅ **API Validation** (with Zod)  
-✅ **Secure Backend** (with middleware & proper error handling)  
-
----
-
-## 🛠️ Tech Stack
-
-### **Frontend**
-- **Languages:** TypeScript, JavaScript, HTML, CSS
-- **Libraries:** ReactJS, Redux, Zod
-- **Frameworks:** Next.js, TailwindCSS, Bootstrap
-
-### **Backend**
-- **Runtime:** Node.js
-- **Framework:** Express.js
-- **Database:** MongoDB (Mongoose ORM)
-- **Authentication:** NextAuth / JWT
-- **Cloud Storage:** Cloudinary
-
-### **Tools & Others**
-- Git & GitHub
-- VS Code
-- Docker (optional)
-
----
-
-## 📂 Project Structure
-
-```
-Job-Space/
-│
-├── BackEnd/                  # Backend (Node + Express + MongoDB)
-│   ├── config/               # DB, Cloudinary, Data URI configs
-│   ├── controller/           # All route controllers (Job, User, Application)
-│   ├── middlewares/          # Authentication, Multer (file uploads)
-│   ├── models/               # Mongoose models
-│   ├── routes/               # API routes
-│   └── index.js              # Entry point
-│
-├── FrontEnd/ (or root src/)  # Frontend (React/Next.js app)
-│
-├── package.json
-└── README.md
+```sh
+npm ci
+npm ci --prefix FrontEnd
+cp .env.example .env
 ```
 
----
+Set `SECRET_KEY` in `.env` to a random value generated with `openssl rand -hex 32`. Start MongoDB locally or point `MONGODB_URI` to an existing development database. For example, with Docker:
 
-## ⚡ Installation & Setup
-
-### **1️⃣ Clone the Repository**
-```bash
-git clone https://github.com/your-username/Job-Space.git
-cd Job-Space
+```sh
+docker run --rm -p 127.0.0.1:27017:27017 mongo:7
 ```
 
-### **2️⃣ Install Dependencies**
+Then build and serve the full app from the repository root:
 
-**Root + Backend + Frontend:**
-```bash
-npm install
-cd BackEnd && npm install
-cd ../FrontEnd && npm install
-```
-
-### **3️⃣ Setup Environment Variables**
-
-Create `.env` in `BackEnd/` with:
-```env
-PORT=5000
-MONGO_URI=your_mongodb_uri
-JWT_SECRET=your_jwt_secret
-CLOUDINARY_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_api_key
-CLOUDINARY_API_SECRET=your_api_secret
-```
-
-### **4️⃣ Run the Application**
-
-**Backend:**
-```bash
-cd BackEnd
+```sh
+npm run build
 npm start
 ```
 
-**Frontend:**
-```bash
-cd FrontEnd
-npm run dev
-```
+Open [localhost:3000](http://localhost:3000). For hot reload, run `npm run dev` for the API and `npm run dev --prefix FrontEnd` for Vite in separate terminals. Open the URL Vite prints. Its proxy forwards `/api` requests to the local API.
 
-Then visit:  
-👉 **Frontend:** `http://localhost:3000`  
-👉 **Backend API:** `http://localhost:5000`  
+Profile photos and company logos are optional. Set `CLOUD_NAME`, `API_KEY`, and `API_SECRET` to use Cloudinary uploads.
 
----
+## Verify the hiring workflow
 
-## 📸 Screenshots
+Run `npm test` with MongoDB available. The test uses a temporary database on the configured MongoDB server and deletes it when finished. It exercises real HTTP requests, sign-in cookies, recruiter ownership, and the applicant's updated status.
 
-(Add screenshots of login page, job listing page, admin dashboard here)
+To try it in the UI, sign up as a recruiter, register a company, and post a job. Sign in as an applicant in a separate browser profile, open the job and apply. Return to the recruiter's Applicants page and accept the application. Refresh the applicant's Profile page to see the updated status.
 
----
+## Deployment
 
-## 🧪 API Endpoints
-
-| Method | Endpoint                | Description           |
-|-------|-----------------------|---------------------|
-| POST  | `/api/user/register`  | Register a new user |
-| POST  | `/api/user/login`     | Login user          |
-| GET   | `/api/jobs`           | Get all jobs       |
-| POST  | `/api/jobs`           | Create a new job   |
-| POST  | `/api/apply`          | Apply for a job    |
-
-(You can document all endpoints here)
-
----
-
-## 🚀 Deployment
-
-You can deploy:
-- **Frontend:** Vercel / Netlify
-- **Backend:** Render / Railway / AWS / Heroku
-- **Database:** MongoDB Atlas
-
----
-
-## 🤝 Contributing
-
-Pull requests are welcome!  
-1. Fork the project  
-2. Create a feature branch  
-3. Commit your changes  
-4. Open a PR  
-
----
-
-## 📜 License
-
-This project is licensed under the **MIT License** – feel free to use and modify it.
-
+For a same-origin deployment, run the two `npm ci` commands and `npm run build` during the build step, then run `npm start`. Set `NODE_ENV=production` and serve over HTTPS. Express serves the frontend, handles direct links such as `/login`, and exposes the API under `/api/v1`. A separately hosted frontend should proxy `/api` to the backend and rewrite frontend routes to `index.html` so the browser uses one origin for cookie authentication.

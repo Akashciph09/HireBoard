@@ -21,15 +21,19 @@ const register = async (req, res) => {
         const { fullname, email, phoneNumber, password, role } = req.body;
         const file = req.file;
 
-        if (!fullname || !email || !phoneNumber || !password || !role || !file) {
+        if (!fullname || !email || !phoneNumber || !password || !["student", "recruiter"].includes(role)) {
             return res.status(400).json({
                 message: "Something is missing",
                 success: false
             })
         };
 
-        const fileUri = getDataUri(file);
-        const cloudResponse = await cloudinary.uploader.upload(fileUri.content, { resource_type: 'raw' });
+        let profilePhoto = "";
+        if (file) {
+            const fileUri = getDataUri(file);
+            const cloudResponse = await cloudinary.uploader.upload(fileUri.content, { resource_type: 'image' });
+            profilePhoto = cloudResponse.secure_url;
+        }
 
         const user = await UserModel.findOne({ email });
         if (user) {
@@ -48,7 +52,7 @@ const register = async (req, res) => {
             password: hashedPassword,
             role,
             profile: {
-                profilePhoto: cloudResponse.secure_url
+                profilePhoto
             }
         });
 
@@ -114,7 +118,7 @@ const login = async (req, res) => {
             profile: user.profile
         }
 
-        return res.status(200).cookie("token", token, { maxAge: 1 * 24 * 60 * 60 * 1000, httpsOnly: true, sameSite: 'strict' }).json({
+        return res.status(200).cookie("token", token, { maxAge: 1 * 24 * 60 * 60 * 1000, httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict' }).json({
             message: `Welcome back ${user.fullname}`,
             user,
             success: true

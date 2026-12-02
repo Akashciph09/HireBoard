@@ -25,10 +25,9 @@ const isAuthenticated = async (req,res,next) => {
         next();
     }
     catch (err) {
-        console.error("Error:", err); // Log the actual error
-        res.status(500).json({
+        res.status(401).json({
             success: false,
-            message: "Internal Server Error"
+            message: "Invalid token"
         });
     }
     

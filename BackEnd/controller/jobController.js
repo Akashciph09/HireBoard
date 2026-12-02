@@ -1,3 +1,6 @@
+const { isObjectIdOrHexString } = require("mongoose");
+const ApplicationModel = require("../models/applicationModel.js");
+const CompanyModel = require("../models/companyModel.js");
 const JobModel = require("../models/jobModel.js");
 
 
@@ -12,6 +15,12 @@ const postJob = async (req,res)=>{
                 success:false
             })
         };
+        if (!isObjectIdOrHexString(companyId)) {
+            return res.status(400).json({ message: "Invalid company ID", success: false });
+        }
+        if (!(await CompanyModel.exists({ _id: companyId, userId }))) {
+            return res.status(404).json({ message: "Company not found", success: false });
+        }
         const job = await JobModel.create({
             title,
             description,
@@ -49,7 +58,7 @@ const getAllJobs = async (req,res)=>{
                 {description:{$regex:keyword, $options:"i"}}
             ]
         };
-        const jobs = await JobModel.find(query).populate({
+        const jobs = await JobModel.find(query).select("-applications").populate({
             path:"company"
         }).sort({createdAt:-1});
         if(!jobs){
@@ -75,17 +84,20 @@ const getAllJobs = async (req,res)=>{
 const getJobById = async (req,res)=>{
     try{
         const jobId = req.params.id;
-        const job = await JobModel.findById(jobId).populate({
-            path:"applications"
-        });
+        const job = await JobModel.findById(jobId).lean();
         if(!job){
             return res.status(404).json({
                 message:"Job not found",
                 success:false
             })
         };
+        const { applications = [], ...jobDetails } = job;
         return res.status(200).json({
-            job,
+            job: {
+                ...jobDetails,
+                applicantCount: applications.length,
+                hasApplied: Boolean(await ApplicationModel.exists({ job: jobId, applicant: req.id }))
+            },
             success:true
         })
     }

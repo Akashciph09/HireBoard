@@ -1,18 +1,6 @@
+const apiBase = (import.meta.env.VITE_API_BASE_URL || "/api/v1").replace(/\/$/, "");
 
-export const USER_API_END_POINT="https://job-space-39zi.onrender.com/api/v1/user";
-
-export const JOB_API_END_POINT="https://job-space-39zi.onrender.com/api/v1/job";
-
-export const APPLICATION_API_END_POINT="https://job-space-39zi.onrender.com/api/v1/application";
-
-export const COMPANY_API_END_POINT="https://job-space-39zi.onrender.com/api/v1/company";
-/*
-
-export const USER_API_END_POINT="https://job-space-api.vercel.app/user";
-
-export const JOB_API_END_POINT="https://job-space-api.vercel.app/job";
-
-export const APPLICATION_API_END_POINT="https://job-space-api.vercel.app/application";
-
-export const COMPANY_API_END_POINT="https://job-space-api.vercel.app/company";
-*/
+export const USER_API_END_POINT = `${apiBase}/user`;
+export const JOB_API_END_POINT = `${apiBase}/job`;
+export const APPLICATION_API_END_POINT = `${apiBase}/application`;
+export const COMPANY_API_END_POINT = `${apiBase}/company`;
