@@ -46,30 +46,17 @@ const appRouter = createBrowserRouter([
     element: <JobDescription />
   },
 
-  //now admin ke liye started yaha se
   {
-    path: '/admin/companies',
-    element: <ProtectedRoute><Companies /></ProtectedRoute>
-  },
-  {
-    path: '/admin/companies/create',
-    element: <ProtectedRoute><CompanyCreate /></ProtectedRoute>
-  },
-  {
-    path: '/admin/companies/:id',
-    element: <ProtectedRoute><CompanySetup /></ProtectedRoute>
-  },
-  {
-    path: '/admin/jobs',
-    element: <ProtectedRoute><AdminJobs /></ProtectedRoute>
-  },
-  {
-    path: '/admin/jobs/create',
-    element: <ProtectedRoute><PostJob /></ProtectedRoute>
-  },
-  {
-    path: '/admin/jobs/:id/applicants',
-    element: <ProtectedRoute><Applicants /></ProtectedRoute>
+    path: '/admin',
+    element: <ProtectedRoute />,
+    children: [
+      { path: 'companies', element: <Companies /> },
+      { path: 'companies/create', element: <CompanyCreate /> },
+      { path: 'companies/:id', element: <CompanySetup /> },
+      { path: 'jobs', element: <AdminJobs /> },
+      { path: 'jobs/create', element: <PostJob /> },
+      { path: 'jobs/:id/applicants', element: <Applicants /> },
+    ],
   },
 ])
 
