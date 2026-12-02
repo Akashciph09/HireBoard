@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import { Badge } from './ui/badge'
 import { Button } from './ui/button'
 import { useParams } from 'react-router-dom';
@@ -14,17 +14,18 @@ const JobDescription = () => {
     const { singleJob } = useSelector(store => store.job);
     const { user } = useSelector(store => store.auth);
     const dispatch = useDispatch();
-    const isInitiallyApplied = singleJob?.applications?.some(application => application.applicant == user?._id) || false;
-    const [isApplied,setIsApplied] = useState(isInitiallyApplied);
+    const isApplied = singleJob?._id === jobId && singleJob.hasApplied;
 
     const applyJobHandler = async () => {
         try {
-            const res = await axios.get(`${APPLICATION_API_END_POINT}/apply/${jobId}`,{withCredentials:true});
+            const res = await axios.post(`${APPLICATION_API_END_POINT}/apply/${jobId}`, null, { withCredentials: true });
             console.log(res.data);
             if (res.data.success) {
-                setIsApplied(true); //update the local state
-                const updatedSingleJob = {...singleJob, applications:[...singleJob.applications,{applicant:user?._id}]};
-                dispatch(setSingleJob(updatedSingleJob)); //helps us to real time UI update
+                dispatch(setSingleJob({
+                    ...singleJob,
+                    hasApplied: true,
+                    applicantCount: singleJob.applicantCount + 1,
+                }));
 
                 toast.success(res.data.message);
             }
@@ -42,7 +43,6 @@ const JobDescription = () => {
                 const res = await axios.get(`${JOB_API_END_POINT}/get/${jobId}`, { withCredentials: true });
                 if (res.data.success) {
                     dispatch(setSingleJob(res.data.job));
-                    setIsApplied(res.data.job.applications.some(application=>application.applicant == user?._id)) // ensure the state is in sync with fetched data
                 }
             }
             catch (err) {
@@ -64,7 +64,7 @@ const JobDescription = () => {
                         <Badge className={'text-[#7209B7] font-bold'} variant="ghost">{singleJob?.salary}LPA</Badge>
                     </div>
                 </div>
-                <Button disabled={isApplied} onClick={isApplied ? null : applyJobHandler} className={`rounded my-4 hover:text-black ${isApplied ? 'bg-gray-300 cursor-not-allowed hover:bg-gray-600' : 'bg-black text-white border-solid border-black hover:bg-gray-200'}`}>{isApplied ? 'Already Applied' : 'Apply Now'}</Button>
+                <Button disabled={isApplied || user?.role !== 'student' || singleJob?._id !== jobId} onClick={isApplied ? null : applyJobHandler} className={`rounded my-4 hover:text-black ${isApplied ? 'bg-gray-300 cursor-not-allowed hover:bg-gray-600' : 'bg-black text-white border-solid border-black hover:bg-gray-200'}`}>{isApplied ? 'Already Applied' : 'Apply Now'}</Button>
             </div>
             <h1 className='border-b-2 border-b-gray-300 font-medium py-4'>Job Description</h1>
             <div className='my-4'>
@@ -73,7 +73,7 @@ const JobDescription = () => {
                 <h1 className='font-bold my-1'>Description: <span className='pl-4 font-normal text-gray-800'>{singleJob?.description}</span></h1>
                 <h1 className='font-bold my-1'>Experience : <span className='pl-4 font-normal text-gray-800'>{singleJob?.experienceLevel || 0} years</span></h1>
                 <h1 className='font-bold my-1'>Salary: <span className='pl-4 font-normal text-gray-800'>{singleJob?.salary}LPA</span></h1>
-                <h1 className='font-bold my-1'>Total Applicants: <span className='pl-4 font-normal text-gray-800'>{singleJob?.applications.length}</span></h1>
+                <h1 className='font-bold my-1'>Total Applicants: <span className='pl-4 font-normal text-gray-800'>{singleJob?.applicantCount}</span></h1>
                 <h1 className='font-bold my-1'>Posted Date: <span className='pl-4 font-normal text-gray-800'>{singleJob?.createdAt.split("T")[0]}</span></h1>
 
             </div>

@@ -55,6 +55,7 @@ const getAppliedJobs = async (req,res) => {
         const userId = req.id;
         const application = await ApplicationModel.find({applicant:userId}).sort({createdAt:-1}).populate({
             path:'job',
+            select:'-applications',
             options:{sort:{createdAt:-1}},
             populate:{
                 path:'company',
@@ -86,11 +87,12 @@ const getAppliedJobs = async (req,res) => {
 const getApplicants = async (req,res)=>{
     try{
         const jobId = req.params.id;
-        const job = await JobModel.findById(jobId).populate({
+        const job = await JobModel.findOne({ _id: jobId, created_by: req.id }).populate({
             path:'applications',
             options:{sort:{createdAt:-1}},
             populate:{
-                path:'applicant'
+                path:'applicant',
+                select:'fullname email phoneNumber profile'
             }
         });
         if(!job){
@@ -117,18 +119,18 @@ const updateStatus = async (req,res)=>{
     try{
         const {status} = req.body;
         const applicationId = req.params.id;
-        if(!status){
+        if (typeof status !== "string" || !["pending", "accepted", "rejected"].includes(status.toLowerCase())) {
             return res.status(400).json({
-                message:"Status is required",
+                message:"Invalid application status",
                 success:false
             })
         }
 
         //find the application by application id
         const application = await ApplicationModel.findOne({_id:applicationId});
-        if(!application){
+        if (!application || !(await JobModel.exists({ _id: application.job, created_by: req.id }))) {
             return res.status(404).json({
-                message:"Aplication not found",
+                message:"Application not found",
                 success:false
             })
         };

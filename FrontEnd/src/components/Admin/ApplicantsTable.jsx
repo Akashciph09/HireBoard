@@ -52,7 +52,7 @@ const ApplicantsTable = () => {
                                         item?.applicant?.profile?.resume ? <a href={item?.applicant?.profile?.resume} className='text-blue-500 hover:underline' target='_blank'>{item?.applicant?.profile?.resumeOriginalName}</a> : <p>NA</p>
                                     */}
                                 </TableCell>
-                                <TableCell>{item?.applicant?.createdAt.split("T")[0]}</TableCell>
+                                <TableCell>{item?.createdAt?.split("T")[0]}</TableCell>
                                 <TableCell className="float-right cursor-pointer" >
                                     <Popover>
                                         <PopoverTrigger>

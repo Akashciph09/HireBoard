@@ -152,7 +152,7 @@ const Signup = () => {
                             </div>
                         </RadioGroup>
                         <div className='flex items-center gap-2'>
-                            <Label>Profile_Photo</Label>
+                            <Label>Profile photo (optional)</Label>
                             <Input
                                 accept="image/*"
                                 type="file"

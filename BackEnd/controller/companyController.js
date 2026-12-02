@@ -72,7 +72,7 @@ const getCompany = async (req, res) => {
 const getCompanyById = async (req, res) => {
     try {
         const companyId = req.params.id;
-        const company = await CompanyModel.findById(companyId);
+        const company = await CompanyModel.findOne({ _id: companyId, userId: req.id });
         if (!company) {
             return res.status(404).json({
                 messages: "Company not found",
@@ -95,6 +95,10 @@ const getCompanyById = async (req, res) => {
 const updateCompany = async (req, res) => {
     try {
         const { name, description, website, location } = req.body;
+        const filter = { _id: req.params.id, userId: req.id };
+        if (!(await CompanyModel.exists(filter))) {
+            return res.status(404).json({ message: "Company not found", success: false });
+        }
         const file = req.file;
         let logo;
 
@@ -110,7 +114,7 @@ const updateCompany = async (req, res) => {
             updateData.logo = logo;
         }
 
-        const company = await CompanyModel.findByIdAndUpdate(req.params.id, updateData, { new: true });
+        const company = await CompanyModel.findOneAndUpdate(filter, updateData, { new: true });
         if (!company) {
             return res.status(404).json({
                 message: "Company not found",
