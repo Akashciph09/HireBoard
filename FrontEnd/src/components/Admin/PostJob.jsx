@@ -10,11 +10,11 @@ import { JOB_API_END_POINT } from '@/utils/constant'
 import { toast } from 'sonner'
 import { useNavigate } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
+import useGetAllCompanies from '@/hooks/useGetAllCompanies'
 
-
-const companyArray = [];
 
 const PostJob = () => {
+    useGetAllCompanies();
     const [input, setInput] = useState({
         title: "",
         description: "",
@@ -37,8 +37,7 @@ const PostJob = () => {
     };
 
     const selectChangeHandler = (value) => {
-        const selectedCompany = companies.find((company) => company.name.toLowerCase() === value);
-        setInput({ ...input, companyId: selectedCompany._id });
+        setInput({ ...input, companyId: value });
     }
     
     const submitHandler = async (e)=>{
@@ -162,7 +161,7 @@ const PostJob = () => {
                                             {
                                                 companies.map((company) => {
                                                     return (
-                                                        <SelectItem value={company?.name?.toLowerCase()}>
+                                                        <SelectItem key={company._id} value={company._id}>
                                                             {company.name}
                                                         </SelectItem>
                                                     )
