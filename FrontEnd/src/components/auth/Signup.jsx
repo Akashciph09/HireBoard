@@ -89,7 +89,7 @@ const Signup = () => {
                             value={input.fullname}
                             name="fullname"
                             onChange={changeEventHandler}
-                            placeholder="Sarvesh Gore"
+                            placeholder="Akash Singh"
                             className="focus:border-dark border-2 border-gray-300 placeholder:text-gray-400 "
                         />
                     </div>
@@ -101,7 +101,7 @@ const Signup = () => {
                             value={input.email}
                             name="email"
                             onChange={changeEventHandler}
-                            placeholder="sarvesh@gmail.com"
+                            placeholder="akash@gmail.com"
                         />
                     </div>
                     <div className='my-2'>
@@ -112,7 +112,7 @@ const Signup = () => {
                             value={input.phoneNumber}
                             name="phoneNumber"
                             onChange={changeEventHandler}
-                            placeholder="8080880808"
+                            placeholder="8955807612"
                         />
                     </div>
                     <div className='my-2'>
