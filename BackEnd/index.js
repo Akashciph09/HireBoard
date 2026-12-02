@@ -22,7 +22,7 @@ app.use("/api/v1/application", require("./routes/applicationRoutes.js"));
 app.use("/api", (_, res) => res.status(404).json({ success: false, message: "API route not found" }));
 
 app.use(express.static(frontend));
-app.get("*", (_, res) => res.sendFile(path.join(frontend, "index.html")));
+app.get(/.*/, (_, res) => res.sendFile(path.join(frontend, "index.html")));
 
 async function start() {
     if (!process.env.MONGODB_URI || !process.env.SECRET_KEY) {

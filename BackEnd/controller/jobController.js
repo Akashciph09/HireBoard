@@ -1,3 +1,4 @@
+const { isObjectIdOrHexString } = require("mongoose");
 const ApplicationModel = require("../models/applicationModel.js");
 const CompanyModel = require("../models/companyModel.js");
 const JobModel = require("../models/jobModel.js");
@@ -14,6 +15,9 @@ const postJob = async (req,res)=>{
                 success:false
             })
         };
+        if (!isObjectIdOrHexString(companyId)) {
+            return res.status(400).json({ message: "Invalid company ID", success: false });
+        }
         if (!(await CompanyModel.exists({ _id: companyId, userId }))) {
             return res.status(404).json({ message: "Company not found", success: false });
         }

@@ -70,6 +70,10 @@ test("recruiter posts a job and the applicant sees the updated status", { timeou
         title: "Software Engineer", description: "Build the product", requirements: "JavaScript",
         salary: 10, location: "Remote", jobType: "Full-time", experience: 1, position: 1, companyId: company._id,
     };
+    await request("company/get", 403, { cookie: applicant });
+    await request("job/post", 400, {
+        method: "POST", cookie: recruiter, body: { ...vacancy, companyId: "invalid" },
+    });
     await request("job/post", 403, { method: "POST", cookie: applicant, body: vacancy });
     await request("job/post", 404, { method: "POST", cookie: otherRecruiter, body: vacancy });
     await request(`company/update/${company._id}`, 404, {
